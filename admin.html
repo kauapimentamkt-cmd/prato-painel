@@ -204,7 +204,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const brl=v=>(+v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const data=t=>new Date(t).toLocaleDateString('pt-BR',{day:'2-digit',month:'short',year:'numeric'});
-const SITE='https://kauapimentamkt-cmd.github.io/cardapio3d/',DIA=864e5; // endereço do cardápio (trocar para https://pratocardapio.com.br/ quando o domínio estiver no ar)
+const SITE='https://pratocardapio.com.br/',DIA=864e5; // endereço do cardápio
 let lista=[],CFG=null;
 let tT;const toast=(t,e)=>{const x=$('#toast');x.textContent=t;x.className='toast'+(e?' err':'');clearTimeout(tT);tT=setTimeout(()=>x.classList.add('hide'),3200);};
 const tela=v=>['login','negado','app'].forEach(n=>$('#v-'+n).classList.toggle('hide',n!==v));
