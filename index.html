@@ -779,12 +779,6 @@ h2.sec{font-size:18px;margin:26px 0 10px}
 .tm.claro{background:#fff}.tm.claro i:nth-child(1){background:#1c1917}.tm.claro i:nth-child(2){background:#f1efec}
 .tm.escuro{background:#121212}.tm.escuro i:nth-child(1){background:#000}.tm.escuro i:nth-child(2){background:#262626}
 @media(max-width:520px){.tema-seg small{display:none}}
-.tema-seg.t3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.tm.marca{background:#fff}.tm.marca i:nth-child(1){background:linear-gradient(90deg,#d9480f,#c9a227,#0e9fb3,#7c4ddb)}.tm.marca i:nth-child(2){background:#f1efec}
-.fundo-seg{display:inline-grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:12px;background:#f3f1ee}
-.fundo-seg button{min-height:34px;padding:0 18px;border:0;border-radius:9px;background:none;font-weight:700;font-size:13.5px;color:var(--mute)}
-.fundo-seg button[aria-checked=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgb(0 0 0/.12)}
-@media(max-width:640px){.tema-seg.t3 button{grid-template-columns:1fr;justify-items:center;text-align:center;row-gap:8px;padding:12px 6px}.tema-seg.t3 small{display:none}.tema-seg.t3 b{font-size:13.5px}.tema-seg.t3 .tm{grid-row:auto}}
 .pal-acoes{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:12px}.pal-acoes .linkbtn{margin:0}
 .pal-scan{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--ac);background:color-mix(in srgb,var(--ac) 8%,#fff);color:var(--ac);font-weight:700;font-size:14px}
 .pal-scan:hover{background:color-mix(in srgb,var(--ac) 14%,#fff)}
@@ -1090,7 +1084,7 @@ h2.sec{font-size:18px;margin:26px 0 10px}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script src="paleta.js?v=202612111300"></script>
+<script src="paleta.js?v=202612071259"></script>
 <script src="pix.js?v=202612071259"></script>
 <script src="estudio3d.js?v=202612071259"></script>
 <script>
@@ -1142,34 +1136,23 @@ function seletorPaleta(box,ini,nomeFn,aoMudar,logoFn){
   const CAMPOS=[['primaria','Topo, capa e rodapé'],['destaque','Botões e selos'],['fundo','Fundo da página'],['texto','Textos']];
   let pal={primaria:ini.primaria,destaque:ini.destaque,fundo:ini.fundo,texto:ini.texto};
   const igual=x=>CAMPOS.every(([k])=>x[k].toLowerCase()===String(pal[k]).toLowerCase());
-  box.innerHTML=`<div class="tema-seg t3" role="radiogroup" aria-label="Aparência do cardápio">
-      <button type="button" role="radio" data-modo="claro" aria-checked="false"><span class="tm claro"><i></i><i></i><i></i></span><b>Claro</b><small>Branco e preto</small></button>
-      <button type="button" role="radio" data-modo="escuro" aria-checked="false"><span class="tm escuro"><i></i><i></i><i></i></span><b>Escuro</b><small>Preto e branco</small></button>
-      <button type="button" role="radio" data-modo="marca" aria-checked="false"><span class="tm marca"><i></i><i></i><i></i></span><b>Cor da marca</b><small>Com as cores do restaurante</small></button></div>
-    <div class="marca-area hide" data-marca>
-      <p class="small mute" style="margin:16px 0 8px">Fundo do cardápio</p>
-      <div class="fundo-seg" role="radiogroup" aria-label="Fundo do cardápio"><button type="button" role="radio" data-tema="claro" aria-checked="false">Claro</button><button type="button" role="radio" data-tema="escuro" aria-checked="false">Escuro</button></div>
-      <div class="pal-acoes"><button type="button" class="pal-scan" data-scan><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="4"/></svg>Escanear cores pela logo</button><button type="button" class="linkbtn" data-pers>Personalizar as cores</button><input type="file" accept="image/*" data-scanin hidden></div>
-      <div class="pal-logo hide" data-palogo></div>
-      <div class="pal-custom hide">${CAMPOS.map(([c,t])=>`<div><label>${t}</label><div class="cor"><input type="color" data-cor="${c}" aria-label="${t}"><span class="small mute" data-hex="${c}"></span></div></div>`).join('')}</div>
-      <p class="small mute" style="margin:16px 0 8px">Paletas prontas</p>
-      <div class="pal-grid">${Paleta.PALETAS.map((x,k)=>`<button type="button" class="pal" data-pal="${k}" aria-pressed="false"><span class="sw4">${CAMPOS.map(([c])=>`<span style="background:${x[c]}"></span>`).join('')}</span>${esc(x.nome)}</button>`).join('')}</div>
-    </div>
+  box.innerHTML=`<div class="tema-seg" role="radiogroup" aria-label="Tema do cardápio">
+      <button type="button" role="radio" data-tema="claro" aria-checked="false"><span class="tm claro"><i></i><i></i><i></i></span><b>Tema claro</b><small>Fundo claro, texto escuro</small></button>
+      <button type="button" role="radio" data-tema="escuro" aria-checked="false"><span class="tm escuro"><i></i><i></i><i></i></span><b>Tema escuro</b><small>Fundo escuro, texto claro</small></button></div>
+    <p class="small mute" style="margin:14px 0 8px">Paletas prontas</p>
+    <div class="pal-grid">${Paleta.PALETAS.map((x,k)=>`<button type="button" class="pal" data-pal="${k}" aria-pressed="false"><span class="sw4">${CAMPOS.map(([c])=>`<span style="background:${x[c]}"></span>`).join('')}</span>${esc(x.nome)}</button>`).join('')}</div>
+    <div class="pal-acoes"><button type="button" class="pal-scan" data-scan><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="4"/></svg>Escanear paleta pela logo</button><button type="button" class="linkbtn" data-pers>Personalizar as cores</button><input type="file" accept="image/*" data-scanin hidden></div>
+    <div class="pal-logo hide" data-palogo></div>
+    <div class="pal-custom hide">${CAMPOS.map(([c,t])=>`<div><label>${t}</label><div class="cor"><input type="color" data-cor="${c}" aria-label="${t}"><span class="small mute" data-hex="${c}"></span></div></div>`).join('')}</div>
     <div class="pal-prev"><div class="t" data-pn></div><div class="h"><b data-pn></b><span style="opacity:.85">Aberto agora</span></div><div class="c"><i></i><span><b>Prato da casa</b>R$ 42,00</span><em>Adicionar</em></div></div>`;
   {const g=box.querySelector('.pal-grid');if(g&&box.id==='rPaleta'&&Paleta.PALETAS.length>7){g.classList.add('fechado');g.insertAdjacentHTML('afterend',`<button type="button" class="pal-mais" data-mais>Ver todas as ${Paleta.PALETAS.length} paletas</button>`);}}
   const prev=box.querySelector('.pal-prev');
   const pinta=()=>{Paleta.aplicar(pal,prev);box.querySelectorAll('[data-pal]').forEach(b=>{const x=Paleta.PALETAS[+b.dataset.pal];b.setAttribute('aria-pressed',igual(x)||(!!Paleta.tema&&igual(Paleta.tema(x,Paleta.ehEscuro(x)?'claro':'escuro'))));});
     box.querySelectorAll('[data-cor]').forEach(i=>{i.value=pal[i.dataset.cor];box.querySelector(`[data-hex="${i.dataset.cor}"]`).textContent=pal[i.dataset.cor].toUpperCase();});
     box.querySelectorAll('[data-pn]').forEach(e=>e.textContent=nomeFn()||'Seu restaurante');
-    const esc_=Paleta.ehEscuro?Paleta.ehEscuro(pal):false;box.querySelectorAll('[data-tema]').forEach(b=>b.setAttribute('aria-checked',(b.dataset.tema==='escuro')===esc_));
-    box.querySelectorAll('[data-modo]').forEach(b=>b.setAttribute('aria-checked',b.dataset.modo===modo));box.querySelector('[data-marca]').classList.toggle('hide',modo!=='marca');};
-  let temaEsc=null;let modo=(Paleta.neutroDe&&Paleta.neutroDe(pal))||'marca';
-  box.onclick=e=>{const md=e.target.closest('[data-modo]');if(md){const q=md.dataset.modo;if(q===modo)return;
-      if(q!=='marca'){modo=q;const n=Paleta.NEUTROS[q];CAMPOS.forEach(([c])=>pal[c]=n[c]);pinta();aoMudar&&aoMudar(pal);return;}
-      const eraEsc=Paleta.ehEscuro(pal);modo='marca';temaEsc=eraEsc?'escuro':'claro';
-      let x=Paleta.PALETAS[0];if(eraEsc)x=Paleta.tema(x,'escuro');CAMPOS.forEach(([c])=>pal[c]=x[c]);const u=logoFn&&logoFn();if(u)escaneia(u,eraEsc);
-      pinta();aoMudar&&aoMudar(pal);return;}
-    const tm=e.target.closest('[data-tema]');if(tm){if(!Paleta.tema){location.reload();return;}temaEsc=tm.dataset.tema;const alvo=sug&&sug.paletas.some(igual)&&sug.paletas.find(x=>Paleta.ehEscuro(x)===(temaEsc==='escuro'));const nv=alvo||Paleta.tema(pal,tm.dataset.tema);CAMPOS.forEach(([c])=>pal[c]=nv[c]);pinta();aoMudar&&aoMudar(pal);marcaLogo&&marcaLogo();return;}
+    const esc_=Paleta.ehEscuro?Paleta.ehEscuro(pal):false;box.querySelectorAll('[data-tema]').forEach(b=>b.setAttribute('aria-checked',(b.dataset.tema==='escuro')===esc_));};
+  let temaEsc=null;
+  box.onclick=e=>{const tm=e.target.closest('[data-tema]');if(tm){if(!Paleta.tema){location.reload();return;}temaEsc=tm.dataset.tema;const nv=Paleta.tema(pal,tm.dataset.tema);CAMPOS.forEach(([c])=>pal[c]=nv[c]);pinta();aoMudar&&aoMudar(pal);marcaLogo&&marcaLogo();return;}
     const b=e.target.closest('[data-pal]');if(b){let x=Paleta.PALETAS[+b.dataset.pal];if(temaEsc&&(temaEsc==='escuro')!==Paleta.ehEscuro(x))x=Paleta.tema(x,temaEsc);CAMPOS.forEach(([c])=>pal[c]=x[c]);pinta();aoMudar&&aoMudar(pal);}
     const mm=e.target.closest('[data-mais]');if(mm){const g=box.querySelector('.pal-grid');const f=g.classList.toggle('fechado');mm.textContent=f?`Ver todas as ${Paleta.PALETAS.length} paletas`:'Mostrar menos';return;}
     if(e.target.closest('[data-pers]'))box.querySelector('.pal-custom').classList.toggle('hide');
@@ -1178,13 +1161,13 @@ function seletorPaleta(box,ini,nomeFn,aoMudar,logoFn){
     if(e.target.closest('[data-outra]'))box.querySelector('[data-scanin]').click();};
   let sug=null;const area=box.querySelector('[data-palogo]');
   const marcaLogo=()=>area.querySelectorAll('[data-plogo]').forEach(b=>b.setAttribute('aria-pressed',sug&&igual(sug.paletas[+b.dataset.plogo])));
-  function escaneia(src,prefEsc){area.classList.remove('hide');area.innerHTML='<p class="small mute" style="margin:0">Lendo as cores da sua logo…</p>';
+  function escaneia(src){area.classList.remove('hide');area.innerHTML='<p class="small mute" style="margin:0">Lendo as cores da sua logo…</p>';
     const im=new Image();im.crossOrigin='anonymous';
     im.onload=()=>{try{sug=Paleta.paletasDaImagem(im);}catch(err){console.error(err);area.innerHTML='<p class="small" style="margin:0;color:var(--err)">Não consegui ler as cores dessa imagem. Tente enviar a logo em PNG ou JPG.</p>';return;}
       area.innerHTML=`<div class="pl-cab"><img src="${esc(src)}" alt="Sua logo"><div><b>Paletas da sua logo</b><span class="small mute">Cores encontradas:</span><span class="pl-cores">${sug.cores.map(c=>`<i style="background:${c}" title="${c.toUpperCase()}"></i>`).join('')}</span></div><button type="button" class="linkbtn" data-outra style="margin:0 0 0 auto">Usar outra imagem</button></div>
         <div class="pal-grid">${sug.paletas.map((x,k)=>`<button type="button" class="pal" data-plogo="${k}" aria-pressed="false"><span class="sw4">${CAMPOS.map(([c])=>`<span style="background:${x[c]}"></span>`).join('')}</span>${esc(x.nome)}</button>`).join('')}</div>
         ${sug.mono?'<p class="small mute" style="margin:8px 0 0">Sua logo é preto e branco, então usamos um tom neutro como destaque. Se quiser uma cor de destaque, escolha em "Personalizar as cores".</p>':''}`;
-      const x=sug.paletas[prefEsc&&sug.paletas[1]?1:0];CAMPOS.forEach(([c])=>pal[c]=x[c]);pinta();aoMudar&&aoMudar(pal);marcaLogo();};
+      const x=sug.paletas[0];CAMPOS.forEach(([c])=>pal[c]=x[c]);pinta();aoMudar&&aoMudar(pal);marcaLogo();};
     im.onerror=()=>{area.innerHTML='<p class="small" style="margin:0;color:var(--err)">Não consegui abrir essa imagem. Tente enviar a logo de novo.</p>';};
     im.src=src;}
   box.querySelector('[data-scanin]').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)escaneia(URL.createObjectURL(f));};
@@ -1217,7 +1200,7 @@ $('#fLogin').addEventListener('submit',async e=>{e.preventDefault();const m=$('#
 const slugify=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,50)||'seu-restaurante';
 let palNovo=null;
 $('#nNome').oninput=()=>{$('#nLink').textContent=SITE.replace(/^https?:\/\//,'')+'?r='+slugify($('#nNome').value);palNovo?.nome();};
-palNovo=seletorPaleta($('#nPaleta'),Paleta.NEUTROS?Paleta.NEUTROS.claro:Paleta.PALETAS[0],()=>$('#nNome').value.trim());$('#nNome').oninput();
+palNovo=seletorPaleta($('#nPaleta'),Paleta.PALETAS[0],()=>$('#nNome').value.trim());$('#nNome').oninput();
 $('#fNovo').addEventListener('submit',async e=>{e.preventDefault();const m=$('#nMsg');m.className='msg hide';const nome=$('#nNome').value.trim();
   if(nome.length<2){m.textContent='Digite o nome do restaurante.';m.classList.remove('hide');return;}
   await ocupado($('#nBtn'),async()=>{const mod=document.querySelector('input[name=nMod]:checked')?.value;if(!mod){m.textContent='Escolha como seu restaurante atende.';m.classList.remove('hide');return;}
@@ -1647,7 +1630,7 @@ let pfSpyT=0;addEventListener('scroll',()=>{if(!pfSpyT)pfSpyT=requestAnimationFr
 let pfSujo=false;
 function pfMarca(v){pfSujo=v;$('#pfBarra').classList.toggle('sujo',v);$('#pfSt span').textContent=v?'Alterações não salvas':'Tudo salvo';$('#rDescartar').classList.toggle('hide',!v);}
 ['input','change'].forEach(ev=>$('#t-restaurante').addEventListener(ev,e=>{if(e.target.type==='file'||e.target.id==='rAberto'||e.target.closest('.link-box'))return;pfMarca(true);}));
-$('#rPaleta').addEventListener('click',e=>{if(e.target.closest('[data-pal],[data-tema],[data-plogo],[data-modo]'))pfMarca(true);});
+$('#rPaleta').addEventListener('click',e=>{if(e.target.closest('[data-pal],[data-tema],[data-plogo]'))pfMarca(true);});
 $('#eBairros').addEventListener('click',e=>{if(e.target.closest('[data-brm]'))pfMarca(true);});
 $('#eAddBairro').addEventListener('click',()=>pfMarca(true));
 $('#rDescartar').onclick=()=>{rRender();toast('Alterações descartadas');};
